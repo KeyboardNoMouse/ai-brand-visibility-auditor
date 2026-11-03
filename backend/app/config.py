@@ -29,10 +29,12 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-lite-latest")
 # Which LLM provider to use for AI-visibility testing. Provider-agnostic:
 # add "openai"/"claude" implementations in ai_query_simulator.PROVIDERS.
 AI_PROVIDER = os.getenv("AI_PROVIDER", "gemini")
-RUNS_PER_PROMPT = int(os.getenv("RUNS_PER_PROMPT", "2"))  # Reduced from 3 to 2 to avoid rate limits
-HTTP_TIMEOUT_SECONDS = float(os.getenv("HTTP_TIMEOUT_SECONDS", "15"))
-# Rate limiting settings - increased delays for free tier
-RATE_LIMIT_DELAY = float(os.getenv("RATE_LIMIT_DELAY", "2.0"))  # Increased to 2 seconds for free tier
+RUNS_PER_PROMPT = int(os.getenv("RUNS_PER_PROMPT", "2"))
+HTTP_TIMEOUT_SECONDS = float(os.getenv("HTTP_TIMEOUT_SECONDS", "20"))
+# Rate limiting: small courtesy delay between sequential LLM calls.
+# 0.3s is enough to stay under the free-tier burst limit without adding
+# noticeable latency (old value was 2.0s which added 8+ seconds of pure sleep).
+RATE_LIMIT_DELAY = float(os.getenv("RATE_LIMIT_DELAY", "0.3"))
 USER_AGENT = os.getenv(
     "GEO_AUDITOR_UA",
     "Mozilla/5.0 (compatible; GEOAuditorBot/1.0; +https://example.com/bot)",

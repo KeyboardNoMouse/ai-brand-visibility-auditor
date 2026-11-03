@@ -9,21 +9,33 @@ export default function Home() {
   const [brandName, setBrandName] = useState("");
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
+  const [auditStatus, setAuditStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<AuditResult | null>(null);
+
+  const STATUS_LABELS: Record<string, string> = {
+    pending:   "Queued — waiting to start…",
+    running:   "Analyzing page content, testing AI knowledge & checking retrieval…",
+    completed: "Done!",
+    failed:    "Audit failed.",
+  };
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
     setResult(null);
+    setAuditStatus("pending");
     setLoading(true);
     try {
-      const data = await runAudit(brandName.trim(), url.trim());
+      const data = await runAudit(brandName.trim(), url.trim(), (status) => {
+        setAuditStatus(status);
+      });
       setResult(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
     } finally {
       setLoading(false);
+      setAuditStatus(null);
     }
   }
 
@@ -100,8 +112,14 @@ export default function Home() {
         {/* Loading */}
         {loading && (
           <div className="rounded-lg border border-slate-800 bg-slate-900/30 p-6 text-center backdrop-blur-sm">
-            <p className="text-sm text-slate-400">
-              Analyzing page content, testing AI knowledge, and checking organic discovery. This takes 15-30 seconds.
+            <div className="flex items-center justify-center gap-3 mb-2">
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-indigo-400/30 border-t-indigo-400" />
+              <p className="text-sm font-medium text-slate-300">
+                {auditStatus ? (STATUS_LABELS[auditStatus] ?? auditStatus) : "Starting audit…"}
+              </p>
+            </div>
+            <p className="text-xs text-slate-500">
+              Typically takes 20–40 seconds.
             </p>
           </div>
         )}

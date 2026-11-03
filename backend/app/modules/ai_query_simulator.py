@@ -113,7 +113,7 @@ def get_provider() -> LLMProvider:
 
 # --- tuning constants -----------------------------------------------------
 
-MAX_CONCURRENT_CALLS = 1          # Sequential calls only for free tier
+MAX_CONCURRENT_CALLS = 3          # Parallel calls; free tier handles this fine
 KNOWLEDGE_PROBES = 2              # Reduced from 3 to 2 (repeats of factual question)
 CONSISTENCY_KNOWN = 0.45     # >= this Jaccard similarity => consistent knowledge
 CONSISTENCY_UNKNOWN = 0.2    # <= this AND no discovery => not genuinely known
@@ -324,7 +324,7 @@ async def probe_knowledge(
 
     async def one_probe(n: int) -> Dict[str, Any]:
         async with semaphore:
-            # Add delay to avoid rate limiting
+            # Small courtesy delay on subsequent probes only
             if n > 1:
                 await asyncio.sleep(config.RATE_LIMIT_DELAY)
             try:
@@ -509,8 +509,6 @@ async def run_panel(
 
         async def discovery_run(prompt_text: str, n: int) -> Dict[str, Any]:
             async with semaphore:
-                # Add delay to avoid rate limiting
-                await asyncio.sleep(config.RATE_LIMIT_DELAY * 0.5)  # Half delay for discovery
                 try:
                     text = await provider.generate(client, prompt_text)
                     recommended = _brand_recommended(text, brand_name)
@@ -553,16 +551,23 @@ async def run_panel(
         "known": 1.0, "hallucinated": 0.15, "unknown": 0.0,
     }[brand_known]
 
-    # per-prompt aggregates for the UI
+    # per-prompt aggregates for the UI (include runs_detail so "View responses" works
+    # on the initial POST response, not just on subsequent GETs)
     per_prompt: Dict[str, Dict[str, Any]] = {}
     for run in discovery_runs:
         key = run["prompt_text"]
         agg = per_prompt.setdefault(key, {
-            "prompt_text": key, "prompt_type": "unbranded", "runs": 0, "mentions": 0,
+            "prompt_text": key, "prompt_type": "unbranded",
+            "runs": 0, "mentions": 0, "runs_detail": [],
         })
         agg["runs"] += 1
         if run["brand_mentioned"]:
             agg["mentions"] += 1
+        agg["runs_detail"].append({
+            "run_number": run["run_number"],
+            "brand_mentioned": bool(run["brand_mentioned"]),
+            "raw_response": run["raw_response"],
+        })
     for agg in per_prompt.values():
         agg["mention_rate"] = round(agg["mentions"] / agg["runs"], 4) if agg["runs"] else 0.0
 
@@ -573,6 +578,14 @@ async def run_panel(
         "runs": len(knowledge["probes"]),
         "mentions": 0,
         "mention_rate": branded_knowledge_rate,
+        "runs_detail": [
+            {
+                "run_number": p["run_number"],
+                "brand_mentioned": False,
+                "raw_response": p["raw_response"],
+            }
+            for p in knowledge["probes"]
+        ],
     }
     per_prompt_list = [known_group] + list(per_prompt.values())
 

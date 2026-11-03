@@ -1,15 +1,20 @@
 """FastAPI application — API orchestrator.
 
-Exposes three endpoints and runs the full 6-module audit pipeline synchronously
-(inline within the request), using asyncio.gather to parallelize independent
-external calls.
+Exposes four endpoints:
+  POST /audits          — start an audit (returns immediately with audit_id + status)
+  GET  /audits/{id}     — poll for results (returns full result once completed)
+  GET  /audits          — list past audits
+  GET  /health          — health check
+
+The pipeline runs in a background task so the client never times out waiting.
+Frontend polls GET /audits/{id} until status == "completed" | "failed".
 """
 
 import asyncio
 import uuid
 from typing import Any, Dict, List, Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import BackgroundTasks, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -56,88 +61,95 @@ class AuditListItem(BaseModel):
 
 # --- orchestration --------------------------------------------------------
 
-async def run_pipeline(audit_id: str, brand_name: str, url: str) -> Dict[str, Any]:
+async def run_pipeline(audit_id: str, brand_name: str, url: str) -> None:
     """Run all six modules and persist every table. Degrades gracefully:
     a failure in one module is recorded but does not abort the whole audit,
-    except a hard scrape failure which fails the audit (nothing to analyze)."""
+    except a hard scrape failure which fails the audit (nothing to analyze).
+
+    Runs as a background task — never raises, always sets a terminal status."""
     database.set_audit_status(audit_id, "running")
 
-    # Stage 1+2: scrape and access-check run concurrently (both hit the site).
-    scrape_task = asyncio.create_task(scraper.scrape(url))
-    access_task = asyncio.create_task(access_checker.check_access(url))
-
-    scraped: Optional[Dict[str, Any]] = None
-    scrape_error: Optional[str] = None
     try:
-        scraped = await scrape_task
-    except scraper.ScrapeError as exc:
-        scrape_error = str(exc)
-        print(f"[pipeline] scrape failed: {exc}")
+        # Stage 1+2: scrape and access-check run concurrently (both hit the site).
+        scrape_task = asyncio.create_task(scraper.scrape(url))
+        access_task = asyncio.create_task(access_checker.check_access(url))
 
-    try:
-        access = await access_task
-    except Exception as exc:  # access_checker shouldn't raise, but be safe
-        print(f"[pipeline] access check failed unexpectedly: {exc}")
-        access = {
-            "robots_txt_found": False, "robots_txt_raw": None,
-            "llms_txt_found": False, "llms_txt_raw": None, "bot_rules": {},
-        }
+        scraped: Optional[Dict[str, Any]] = None
+        scrape_error: Optional[str] = None
+        try:
+            scraped = await scrape_task
+        except scraper.ScrapeError as exc:
+            scrape_error = str(exc)
+            print(f"[pipeline] scrape failed: {exc}")
 
-    database.save_access_results(audit_id, access)
+        try:
+            access = await access_task
+        except Exception as exc:
+            print(f"[pipeline] access check failed unexpectedly: {exc}")
+            access = {
+                "robots_txt_found": False, "robots_txt_raw": None,
+                "llms_txt_found": False, "llms_txt_raw": None, "bot_rules": {},
+            }
 
-    # If scrape failed there's nothing to analyze technically — fail the audit
-    # but still persist the access results we did gather.
-    if scraped is None:
-        database.set_audit_status(audit_id, "failed", scrape_error)
-        raise HTTPException(status_code=400, detail=scrape_error or "Could not fetch the page.")
+        database.save_access_results(audit_id, access)
 
-    # Stage 3: technical analysis (pure CPU, from scraped data).
-    technical = content_analyzer.analyze(scraped)
-    database.save_technical_results(audit_id, technical)
+        # If scrape failed there's nothing to analyze technically — fail the audit
+        # but still persist the access results we did gather.
+        if scraped is None:
+            database.set_audit_status(audit_id, "failed", scrape_error)
+            return
 
-    # Stage 4: AI visibility panel (category inference + knowledge grounding +
-    # organic discovery). Run this first because it derives the real category.
-    try:
-        mention = await ai_query_simulator.run_panel(brand_name, scraped, url)
+        # Stage 3: technical analysis (pure CPU, from scraped data).
+        technical = content_analyzer.analyze(scraped)
+        database.save_technical_results(audit_id, technical)
+
+        # Stage 4: AI visibility panel (category inference + knowledge grounding +
+        # organic discovery). Run this first because it derives the real category.
+        try:
+            mention = await ai_query_simulator.run_panel(brand_name, scraped, url)
+        except Exception as exc:
+            print(f"[pipeline] mention panel failed: {exc}")
+            mention = {
+                "category": "this product category", "runs": [], "per_prompt": [],
+                "brand_known": "unknown", "knowledge_consistency": 0.0,
+                "explicit_unknown_rate": 1.0, "overall_mention_rate": 0.0,
+                "branded_mention_rate": 0.0, "unbranded_mention_rate": 0.0,
+            }
+        # persist every individual prompt run + the derived summary
+        for run in mention.get("runs", []):
+            database.save_prompt_run(audit_id, run)
+        database.save_mention_summary(audit_id, mention)
+
+        # Stage 5: Exa retrieval, using the category + region the panel inferred.
+        try:
+            retrieval = await retrieval_checker.check_retrieval(
+                url,
+                mention.get("category", ""),
+                brand_name,
+                region=mention.get("region"),
+            )
+        except Exception as exc:
+            print(f"[pipeline] retrieval failed: {exc}")
+            retrieval = {
+                "available": False, "reason": str(exc), "query_text": None,
+                "brand_url_retrieved": None, "retrieved_rank": None,
+                "best_rank": None, "retrieval_rate": None, "competitors": [],
+                "per_query": [], "queries_run": 0, "raw_response": {},
+            }
+        database.save_retrieval_results(audit_id, retrieval)
+
+        # Stage 6: scoring + recommendations.
+        from .modules import scoring_engine
+        scored = scoring_engine.score_audit(access, technical, mention, retrieval)
+
+        database.save_recommendations(audit_id, scored["recommendations"])
+        database.complete_audit(audit_id, scored["composite_score"])
+        print(f"[pipeline] audit {audit_id} completed (score={scored['composite_score']})")
+
     except Exception as exc:
-        print(f"[pipeline] mention panel failed: {exc}")
-        mention = {
-            "category": "this product category", "runs": [], "per_prompt": [],
-            "brand_known": "unknown", "knowledge_consistency": 0.0,
-            "explicit_unknown_rate": 1.0, "overall_mention_rate": 0.0,
-            "branded_mention_rate": 0.0, "unbranded_mention_rate": 0.0,
-        }
-    # persist every individual prompt run + the derived summary
-    for run in mention.get("runs", []):
-        database.save_prompt_run(audit_id, run)
-    database.save_mention_summary(audit_id, mention)
-
-    # Stage 5: Exa retrieval, using the category + region the panel inferred.
-    try:
-        retrieval = await retrieval_checker.check_retrieval(
-            url,
-            mention.get("category", ""),
-            brand_name,
-            region=mention.get("region"),
-        )
-    except Exception as exc:  # retrieval_checker shouldn't raise, but be safe
-        print(f"[pipeline] retrieval failed: {exc}")
-        retrieval = {
-            "available": False, "reason": str(exc), "query_text": None,
-            "brand_url_retrieved": None, "retrieved_rank": None,
-            "best_rank": None, "retrieval_rate": None, "competitors": [],
-            "per_query": [], "queries_run": 0, "raw_response": {},
-        }
-    database.save_retrieval_results(audit_id, retrieval)
-
-    # Stage 6: scoring + recommendations.
-    from .modules import scoring_engine
-    scored = scoring_engine.score_audit(access, technical, mention, retrieval)
-
-    database.save_recommendations(audit_id, scored["recommendations"])
-    database.complete_audit(audit_id, scored["composite_score"])
-
-    return build_full_result(audit_id)
+        # Catch-all: never let an unhandled exception leave the audit in "running" state.
+        print(f"[pipeline] unexpected failure for audit {audit_id}: {exc}")
+        database.set_audit_status(audit_id, "failed", str(exc))
 
 
 def build_full_result(audit_id: str) -> Dict[str, Any]:
@@ -156,8 +168,12 @@ def build_full_result(audit_id: str) -> Dict[str, Any]:
     # Recompute sub-scores for display (cheap, deterministic).
     from .modules import scoring_engine
     mention_agg = _aggregate_prompt_runs(prompt_runs)
+
     # Merge the persisted knowledge-grounding summary (brand_known, etc.) with
     # the per-prompt evidence rebuilt from stored runs.
+    # NOTE: do NOT overwrite overall_mention_rate here — _aggregate_prompt_runs
+    # computes it correctly from actual run data. The DB column is named
+    # composite_visibility_rate, not overall_mention_rate.
     mention_agg.update({
         "category": summary.get("category"),
         "brand_known": summary.get("brand_known", "unknown"),
@@ -165,7 +181,10 @@ def build_full_result(audit_id: str) -> Dict[str, Any]:
         "explicit_unknown_rate": summary.get("explicit_unknown_rate", 0.0),
         "branded_mention_rate": summary.get("branded_mention_rate", 0.0),
         "unbranded_mention_rate": summary.get("unbranded_mention_rate", 0.0),
-        "overall_mention_rate": summary.get("overall_mention_rate", 0.0),
+        # Fix: read composite_visibility_rate (actual DB column name) and expose
+        # it as overall_mention_rate so the frontend gets the right value.
+        "overall_mention_rate": summary.get("composite_visibility_rate")
+            or mention_agg.get("overall_mention_rate", 0.0),
     })
     sub_scores = {
         "access": scoring_engine._access_score(access.get("bot_rules", {})) if access else 0.0,
@@ -223,17 +242,51 @@ def _aggregate_prompt_runs(runs: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 # --- endpoints ------------------------------------------------------------
 
-@app.post("/audits")
-async def create_audit(req: AuditRequest) -> Dict[str, Any]:
+@app.post("/audits", status_code=202)
+async def create_audit(
+    req: AuditRequest,
+    background_tasks: BackgroundTasks,
+) -> Dict[str, Any]:
+    """Start an audit and return immediately (HTTP 202 Accepted).
+
+    The client should poll GET /audits/{id} until status is
+    "completed" or "failed".
+    """
     audit_id = str(uuid.uuid4())
     database.create_audit(audit_id, req.brand_name.strip(), req.url.strip())
-    print(f"[api] starting audit {audit_id} for '{req.brand_name}' @ {req.url}")
-    result = await run_pipeline(audit_id, req.brand_name.strip(), req.url.strip())
-    return result
+    print(f"[api] queued audit {audit_id} for '{req.brand_name}' @ {req.url}")
+    background_tasks.add_task(
+        run_pipeline, audit_id, req.brand_name.strip(), req.url.strip()
+    )
+    # Return the audit stub immediately so the frontend can start polling.
+    audit_row = database.get_audit_row(audit_id)
+    return {
+        "audit": audit_row,
+        "sub_scores": {"access": None, "technical": None, "mention": None, "retrieval": None},
+        "access": None,
+        "technical": None,
+        "mention": None,
+        "retrieval": None,
+        "recommendations": [],
+    }
 
 
 @app.get("/audits/{audit_id}")
 def get_audit(audit_id: str) -> Dict[str, Any]:
+    audit = database.get_audit_row(audit_id)
+    if not audit:
+        raise HTTPException(status_code=404, detail="Audit not found")
+    # While still running, return the partial stub so the poller knows to keep waiting.
+    if audit["status"] in ("pending", "running"):
+        return {
+            "audit": audit,
+            "sub_scores": {"access": None, "technical": None, "mention": None, "retrieval": None},
+            "access": None,
+            "technical": None,
+            "mention": None,
+            "retrieval": None,
+            "recommendations": [],
+        }
     return build_full_result(audit_id)
 
 
