@@ -26,7 +26,7 @@ jobs:
       - run: docker build -t signal:ci .
       - run: |
           docker run -d --name signal -p 127.0.0.1:8000:8000 signal:ci
-          curl --retry 15 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8000/api/health
+          curl --retry 15 --retry-all-errors --retry-delay 2 -fsS http://127.0.0.1:8000/api/health
           pip install playwright
           python -m playwright install --with-deps chromium
           python scripts/browser_check.py
