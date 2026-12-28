@@ -1,23 +1,14 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import "@fontsource-variable/inter";
 import "./globals.css";
-
-const inter = Inter({ subsets: ["latin"], display: "swap" });
-
-export const metadata: Metadata = {
-  title: "AI Visibility Auditor",
+export const metadata = {
+  title: "Signal · Brand visibility",
   description:
-    "Audit how visible and machine-readable a page is for AI systems.",
+    "Inspect web readiness, crawler permissions and AI recommendations.",
 };
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} min-h-screen`}>{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,0 +1,41 @@
+target,suggestion,expected
+Stripe,"Stripe, Inc.",1
+Stripe,Stripe Atlas,0
+Stripe,Stripe Incorporated,1
+Stripe,Adyen,0
+Razorpay,Razorpay,1
+Razorpay,Razor Pay,1
+Razorpay,RazorpayX,0
+Razorpay,PayU,0
+Shopify,SHOPIFY,1
+Shopify,Shopify Plus,0
+Shopify,BigCommerce,0
+Shopify,Shopify Inc,1
+Notion,Notion,1
+Notion,Notion Calendar,0
+Notion,Notion Labs,1
+Notion,Coda,0
+Cloudflare,Cloudflare Inc.,1
+Cloudflare,CloudFlare,1
+Cloudflare,Cloudflare Workers,0
+Cloudflare,Fastly,0
+Figma,figma,1
+Figma,Figma Inc.,1
+Figma,FigJam,0
+Figma,Figma Slides,0
+Slack,Slack Technologies,1
+Slack,SLACK,1
+Slack,Slack Canvas,0
+Slack,Microsoft Teams,0
+GitHub,GitHub,1
+GitHub,GitHub Inc.,1
+GitHub,GitHub Copilot,0
+GitHub,GitLab,0
+Vercel,Vercel Inc,1
+Vercel,VERCEL,1
+Vercel,Vercel AI SDK,0
+Vercel,Netlify,0
+Linear,Linear,1
+Linear,Linear Inc.,1
+Linear,LinearB,0
+Linear,Linear Asks,0

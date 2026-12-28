@@ -1,0 +1,17 @@
+services:
+  signal:
+    build: .
+    environment:
+      AUDIT_TOKEN: ${AUDIT_TOKEN:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      EXA_API_KEY: ${EXA_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
+    volumes:
+      - signal-data:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+volumes:
+  signal-data:

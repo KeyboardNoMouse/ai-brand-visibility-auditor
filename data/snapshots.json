@@ -1,0 +1,1262 @@
+[
+  {
+    "id": "stripe-com",
+    "name": "Stripe",
+    "category": "Payment processing",
+    "url": "https://stripe.com/in",
+    "captured": "2026-12-28T11:39:52+00:00",
+    "version": "2.0",
+    "source": "snapshot",
+    "bots": [
+      {
+        "bot": "OAI-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "PerplexityBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "ChatGPT-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "GPTBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "ClaudeBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "CCBot",
+        "group": "Training",
+        "allowed": true
+      }
+    ],
+    "robots": "Found",
+    "llms": "Found",
+    "llms_links": 307,
+    "ai": null,
+    "retrieval": null,
+    "score": 90.0,
+    "checks": [
+      {
+        "label": "Page title",
+        "points": 10,
+        "earned": 10,
+        "detail": "54 characters",
+        "fix": null
+      },
+      {
+        "label": "Meta description",
+        "points": 15,
+        "earned": 15,
+        "detail": "148 characters",
+        "fix": null
+      },
+      {
+        "label": "Structured data",
+        "points": 20,
+        "earned": 20,
+        "detail": "WebSite, Organization",
+        "fix": null
+      },
+      {
+        "label": "Heading structure",
+        "points": 15,
+        "earned": 5.0,
+        "detail": "2 H1 · 5 H2",
+        "fix": "Use one descriptive H1 and H2s for major sections."
+      },
+      {
+        "label": "Canonical link",
+        "points": 10,
+        "earned": 10,
+        "detail": "Present",
+        "fix": null
+      },
+      {
+        "label": "Image attributes",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "0 missing alt out of 31",
+        "fix": null
+      },
+      {
+        "label": "Readable text",
+        "points": 10,
+        "earned": 10,
+        "detail": "2,015 words",
+        "fix": null
+      },
+      {
+        "label": "Social metadata",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "2 of 2 tags",
+        "fix": null
+      }
+    ],
+    "words": 2015,
+    "images": 31,
+    "missing": 0,
+    "types": [
+      "WebSite",
+      "Organization"
+    ],
+    "heads": {
+      "h1": 2,
+      "h2": 5,
+      "h3": 25
+    }
+  },
+  {
+    "id": "razorpay-com",
+    "name": "Razorpay",
+    "category": "Payment processing",
+    "url": "https://razorpay.com/",
+    "captured": "2026-12-28T11:39:54+00:00",
+    "version": "2.0",
+    "source": "snapshot",
+    "bots": [
+      {
+        "bot": "OAI-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "PerplexityBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "ChatGPT-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "GPTBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "ClaudeBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "CCBot",
+        "group": "Training",
+        "allowed": true
+      }
+    ],
+    "robots": "Found",
+    "llms": "Found",
+    "llms_links": 99,
+    "ai": null,
+    "retrieval": null,
+    "score": 90.0,
+    "checks": [
+      {
+        "label": "Page title",
+        "points": 10,
+        "earned": 10,
+        "detail": "58 characters",
+        "fix": null
+      },
+      {
+        "label": "Meta description",
+        "points": 15,
+        "earned": 15,
+        "detail": "151 characters",
+        "fix": null
+      },
+      {
+        "label": "Structured data",
+        "points": 20,
+        "earned": 20,
+        "detail": "Organization, SoftwareApplication",
+        "fix": null
+      },
+      {
+        "label": "Heading structure",
+        "points": 15,
+        "earned": 5.0,
+        "detail": "4 H1 · 35 H2",
+        "fix": "Use one descriptive H1 and H2s for major sections."
+      },
+      {
+        "label": "Canonical link",
+        "points": 10,
+        "earned": 10,
+        "detail": "Present",
+        "fix": null
+      },
+      {
+        "label": "Image attributes",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "0 missing alt out of 285",
+        "fix": null
+      },
+      {
+        "label": "Readable text",
+        "points": 10,
+        "earned": 10,
+        "detail": "5,837 words",
+        "fix": null
+      },
+      {
+        "label": "Social metadata",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "2 of 2 tags",
+        "fix": null
+      }
+    ],
+    "words": 5837,
+    "images": 285,
+    "missing": 0,
+    "types": [
+      "Organization",
+      "SoftwareApplication"
+    ],
+    "heads": {
+      "h1": 4,
+      "h2": 35,
+      "h3": 68
+    }
+  },
+  {
+    "id": "shopify-com",
+    "name": "Shopify",
+    "category": "Ecommerce platforms",
+    "url": "https://www.shopify.com/",
+    "captured": "2026-12-28T11:39:46+00:00",
+    "version": "2.0",
+    "source": "snapshot",
+    "bots": [
+      {
+        "bot": "OAI-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "PerplexityBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "ChatGPT-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "GPTBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "ClaudeBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "CCBot",
+        "group": "Training",
+        "allowed": true
+      }
+    ],
+    "robots": "Found",
+    "llms": "Found",
+    "llms_links": 74,
+    "ai": null,
+    "retrieval": null,
+    "score": 80.0,
+    "checks": [
+      {
+        "label": "Page title",
+        "points": 10,
+        "earned": 10,
+        "detail": "66 characters",
+        "fix": null
+      },
+      {
+        "label": "Meta description",
+        "points": 15,
+        "earned": 15,
+        "detail": "142 characters",
+        "fix": null
+      },
+      {
+        "label": "Structured data",
+        "points": 20,
+        "earned": 0,
+        "detail": "No typed JSON-LD",
+        "fix": "Add relevant JSON-LD such as Organization and validate its claims."
+      },
+      {
+        "label": "Heading structure",
+        "points": 15,
+        "earned": 15.0,
+        "detail": "1 H1 · 6 H2",
+        "fix": null
+      },
+      {
+        "label": "Canonical link",
+        "points": 10,
+        "earned": 10,
+        "detail": "Present",
+        "fix": null
+      },
+      {
+        "label": "Image attributes",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "0 missing alt out of 177",
+        "fix": null
+      },
+      {
+        "label": "Readable text",
+        "points": 10,
+        "earned": 10,
+        "detail": "1,132 words",
+        "fix": null
+      },
+      {
+        "label": "Social metadata",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "2 of 2 tags",
+        "fix": null
+      }
+    ],
+    "words": 1132,
+    "images": 177,
+    "missing": 0,
+    "types": [],
+    "heads": {
+      "h1": 1,
+      "h2": 6,
+      "h3": 14
+    }
+  },
+  {
+    "id": "notion-com",
+    "name": "Notion",
+    "category": "Productivity software",
+    "url": "https://www.notion.com/",
+    "captured": "2026-12-28T11:39:46+00:00",
+    "version": "2.0",
+    "source": "snapshot",
+    "bots": [
+      {
+        "bot": "OAI-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "PerplexityBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "ChatGPT-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "GPTBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "ClaudeBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "CCBot",
+        "group": "Training",
+        "allowed": true
+      }
+    ],
+    "robots": "Found",
+    "llms": "Found",
+    "llms_links": 48,
+    "ai": null,
+    "retrieval": null,
+    "score": 100.0,
+    "checks": [
+      {
+        "label": "Page title",
+        "points": 10,
+        "earned": 10,
+        "detail": "48 characters",
+        "fix": null
+      },
+      {
+        "label": "Meta description",
+        "points": 15,
+        "earned": 15,
+        "detail": "109 characters",
+        "fix": null
+      },
+      {
+        "label": "Structured data",
+        "points": 20,
+        "earned": 20,
+        "detail": "Organization, WebSite, SoftwareApplication",
+        "fix": null
+      },
+      {
+        "label": "Heading structure",
+        "points": 15,
+        "earned": 15.0,
+        "detail": "1 H1 · 5 H2",
+        "fix": null
+      },
+      {
+        "label": "Canonical link",
+        "points": 10,
+        "earned": 10,
+        "detail": "Present",
+        "fix": null
+      },
+      {
+        "label": "Image attributes",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "0 missing alt out of 101",
+        "fix": null
+      },
+      {
+        "label": "Readable text",
+        "points": 10,
+        "earned": 10,
+        "detail": "523 words",
+        "fix": null
+      },
+      {
+        "label": "Social metadata",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "2 of 2 tags",
+        "fix": null
+      }
+    ],
+    "words": 523,
+    "images": 101,
+    "missing": 0,
+    "types": [
+      "Organization",
+      "WebSite",
+      "SoftwareApplication"
+    ],
+    "heads": {
+      "h1": 1,
+      "h2": 5,
+      "h3": 6
+    }
+  },
+  {
+    "id": "cloudflare-com",
+    "name": "Cloudflare",
+    "category": "Web infrastructure",
+    "url": "https://www.cloudflare.com/",
+    "captured": "2026-12-28T11:39:55+00:00",
+    "version": "2.0",
+    "source": "snapshot",
+    "bots": [
+      {
+        "bot": "OAI-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "PerplexityBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "ChatGPT-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "GPTBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "ClaudeBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "CCBot",
+        "group": "Training",
+        "allowed": true
+      }
+    ],
+    "robots": "Found",
+    "llms": "Found",
+    "llms_links": 90,
+    "ai": null,
+    "retrieval": null,
+    "score": 90.0,
+    "checks": [
+      {
+        "label": "Page title",
+        "points": 10,
+        "earned": 10,
+        "detail": "35 characters",
+        "fix": null
+      },
+      {
+        "label": "Meta description",
+        "points": 15,
+        "earned": 15,
+        "detail": "68 characters",
+        "fix": null
+      },
+      {
+        "label": "Structured data",
+        "points": 20,
+        "earned": 20,
+        "detail": "Organization, WebSite, WebPage",
+        "fix": null
+      },
+      {
+        "label": "Heading structure",
+        "points": 15,
+        "earned": 5.0,
+        "detail": "2 H1 · 4 H2",
+        "fix": "Use one descriptive H1 and H2s for major sections."
+      },
+      {
+        "label": "Canonical link",
+        "points": 10,
+        "earned": 10,
+        "detail": "Present",
+        "fix": null
+      },
+      {
+        "label": "Image attributes",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "0 missing alt out of 68",
+        "fix": null
+      },
+      {
+        "label": "Readable text",
+        "points": 10,
+        "earned": 10,
+        "detail": "1,197 words",
+        "fix": null
+      },
+      {
+        "label": "Social metadata",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "2 of 2 tags",
+        "fix": null
+      }
+    ],
+    "words": 1197,
+    "images": 68,
+    "missing": 0,
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage"
+    ],
+    "heads": {
+      "h1": 2,
+      "h2": 4,
+      "h3": 12
+    }
+  },
+  {
+    "id": "figma-com",
+    "name": "Figma",
+    "category": "Design software",
+    "url": "https://www.figma.com/",
+    "captured": "2026-12-28T11:40:00+00:00",
+    "version": "2.0",
+    "source": "snapshot",
+    "bots": [
+      {
+        "bot": "OAI-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "PerplexityBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "ChatGPT-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "GPTBot",
+        "group": "Training",
+        "allowed": false
+      },
+      {
+        "bot": "ClaudeBot",
+        "group": "Training",
+        "allowed": false
+      },
+      {
+        "bot": "CCBot",
+        "group": "Training",
+        "allowed": false
+      }
+    ],
+    "robots": "Found",
+    "llms": "Missing",
+    "llms_links": null,
+    "ai": null,
+    "retrieval": null,
+    "score": 100.0,
+    "checks": [
+      {
+        "label": "Page title",
+        "points": 10,
+        "earned": 10,
+        "detail": "56 characters",
+        "fix": null
+      },
+      {
+        "label": "Meta description",
+        "points": 15,
+        "earned": 15,
+        "detail": "164 characters",
+        "fix": null
+      },
+      {
+        "label": "Structured data",
+        "points": 20,
+        "earned": 20,
+        "detail": "Organization",
+        "fix": null
+      },
+      {
+        "label": "Heading structure",
+        "points": 15,
+        "earned": 15.0,
+        "detail": "1 H1 · 21 H2",
+        "fix": null
+      },
+      {
+        "label": "Canonical link",
+        "points": 10,
+        "earned": 10,
+        "detail": "Present",
+        "fix": null
+      },
+      {
+        "label": "Image attributes",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "0 missing alt out of 140",
+        "fix": null
+      },
+      {
+        "label": "Readable text",
+        "points": 10,
+        "earned": 10,
+        "detail": "642 words",
+        "fix": null
+      },
+      {
+        "label": "Social metadata",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "2 of 2 tags",
+        "fix": null
+      }
+    ],
+    "words": 642,
+    "images": 140,
+    "missing": 0,
+    "types": [
+      "Organization"
+    ],
+    "heads": {
+      "h1": 1,
+      "h2": 21,
+      "h3": 13
+    }
+  },
+  {
+    "id": "slack-com",
+    "name": "Slack",
+    "category": "Team communication",
+    "url": "https://slack.com/intl/en-in/",
+    "captured": "2026-12-28T11:40:06+00:00",
+    "version": "2.0",
+    "source": "snapshot",
+    "bots": [
+      {
+        "bot": "OAI-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "PerplexityBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "ChatGPT-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "GPTBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "ClaudeBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "CCBot",
+        "group": "Training",
+        "allowed": true
+      }
+    ],
+    "robots": "Found",
+    "llms": "Found",
+    "llms_links": 165,
+    "ai": null,
+    "retrieval": null,
+    "score": 80.0,
+    "checks": [
+      {
+        "label": "Page title",
+        "points": 10,
+        "earned": 10,
+        "detail": "47 characters",
+        "fix": null
+      },
+      {
+        "label": "Meta description",
+        "points": 15,
+        "earned": 15,
+        "detail": "172 characters",
+        "fix": null
+      },
+      {
+        "label": "Structured data",
+        "points": 20,
+        "earned": 0,
+        "detail": "No typed JSON-LD",
+        "fix": "Add relevant JSON-LD such as Organization and validate its claims."
+      },
+      {
+        "label": "Heading structure",
+        "points": 15,
+        "earned": 15.0,
+        "detail": "1 H1 · 10 H2",
+        "fix": null
+      },
+      {
+        "label": "Canonical link",
+        "points": 10,
+        "earned": 10,
+        "detail": "Present",
+        "fix": null
+      },
+      {
+        "label": "Image attributes",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "0 missing alt out of 79",
+        "fix": null
+      },
+      {
+        "label": "Readable text",
+        "points": 10,
+        "earned": 10,
+        "detail": "1,956 words",
+        "fix": null
+      },
+      {
+        "label": "Social metadata",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "2 of 2 tags",
+        "fix": null
+      }
+    ],
+    "words": 1956,
+    "images": 79,
+    "missing": 0,
+    "types": [],
+    "heads": {
+      "h1": 1,
+      "h2": 10,
+      "h3": 25
+    }
+  },
+  {
+    "id": "github-com",
+    "name": "GitHub",
+    "category": "Developer tools",
+    "url": "https://github.com/",
+    "captured": "2026-12-28T11:40:07+00:00",
+    "version": "2.0",
+    "source": "snapshot",
+    "bots": [
+      {
+        "bot": "OAI-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "PerplexityBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "ChatGPT-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "GPTBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "ClaudeBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "CCBot",
+        "group": "Training",
+        "allowed": true
+      }
+    ],
+    "robots": "Found",
+    "llms": "Found",
+    "llms_links": 117,
+    "ai": null,
+    "retrieval": null,
+    "score": 80.0,
+    "checks": [
+      {
+        "label": "Page title",
+        "points": 10,
+        "earned": 10,
+        "detail": "70 characters",
+        "fix": null
+      },
+      {
+        "label": "Meta description",
+        "points": 15,
+        "earned": 15,
+        "detail": "186 characters",
+        "fix": null
+      },
+      {
+        "label": "Structured data",
+        "points": 20,
+        "earned": 0,
+        "detail": "No typed JSON-LD",
+        "fix": "Add relevant JSON-LD such as Organization and validate its claims."
+      },
+      {
+        "label": "Heading structure",
+        "points": 15,
+        "earned": 15.0,
+        "detail": "1 H1 · 13 H2",
+        "fix": null
+      },
+      {
+        "label": "Canonical link",
+        "points": 10,
+        "earned": 10,
+        "detail": "Present",
+        "fix": null
+      },
+      {
+        "label": "Image attributes",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "0 missing alt out of 21",
+        "fix": null
+      },
+      {
+        "label": "Readable text",
+        "points": 10,
+        "earned": 10,
+        "detail": "1,133 words",
+        "fix": null
+      },
+      {
+        "label": "Social metadata",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "2 of 2 tags",
+        "fix": null
+      }
+    ],
+    "words": 1133,
+    "images": 21,
+    "missing": 0,
+    "types": [],
+    "heads": {
+      "h1": 1,
+      "h2": 13,
+      "h3": 15
+    }
+  },
+  {
+    "id": "vercel-com",
+    "name": "Vercel",
+    "category": "Cloud platforms",
+    "url": "https://vercel.com/",
+    "captured": "2026-12-28T11:40:05+00:00",
+    "version": "2.0",
+    "source": "snapshot",
+    "bots": [
+      {
+        "bot": "OAI-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "PerplexityBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "ChatGPT-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "GPTBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "ClaudeBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "CCBot",
+        "group": "Training",
+        "allowed": true
+      }
+    ],
+    "robots": "Found",
+    "llms": "Found",
+    "llms_links": 115,
+    "ai": null,
+    "retrieval": null,
+    "score": 100.0,
+    "checks": [
+      {
+        "label": "Page title",
+        "points": 10,
+        "earned": 10,
+        "detail": "31 characters",
+        "fix": null
+      },
+      {
+        "label": "Meta description",
+        "points": 15,
+        "earned": 15,
+        "detail": "45 characters",
+        "fix": null
+      },
+      {
+        "label": "Structured data",
+        "points": 20,
+        "earned": 20,
+        "detail": "Organization, Service, SoftwareApplication",
+        "fix": null
+      },
+      {
+        "label": "Heading structure",
+        "points": 15,
+        "earned": 15.0,
+        "detail": "1 H1 · 17 H2",
+        "fix": null
+      },
+      {
+        "label": "Canonical link",
+        "points": 10,
+        "earned": 10,
+        "detail": "Present",
+        "fix": null
+      },
+      {
+        "label": "Image attributes",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "0 missing alt out of 23",
+        "fix": null
+      },
+      {
+        "label": "Readable text",
+        "points": 10,
+        "earned": 10,
+        "detail": "565 words",
+        "fix": null
+      },
+      {
+        "label": "Social metadata",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "2 of 2 tags",
+        "fix": null
+      }
+    ],
+    "words": 565,
+    "images": 23,
+    "missing": 0,
+    "types": [
+      "Organization",
+      "Service",
+      "SoftwareApplication"
+    ],
+    "heads": {
+      "h1": 1,
+      "h2": 17,
+      "h3": 0
+    }
+  },
+  {
+    "id": "linear-app",
+    "name": "Linear",
+    "category": "Project management",
+    "url": "https://linear.app/",
+    "captured": "2026-12-28T11:40:07+00:00",
+    "version": "2.0",
+    "source": "snapshot",
+    "bots": [
+      {
+        "bot": "OAI-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-SearchBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "PerplexityBot",
+        "group": "Search",
+        "allowed": true
+      },
+      {
+        "bot": "ChatGPT-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "Claude-User",
+        "group": "User requests",
+        "allowed": true
+      },
+      {
+        "bot": "GPTBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "ClaudeBot",
+        "group": "Training",
+        "allowed": true
+      },
+      {
+        "bot": "CCBot",
+        "group": "Training",
+        "allowed": true
+      }
+    ],
+    "robots": "Found",
+    "llms": "Found",
+    "llms_links": 186,
+    "ai": null,
+    "retrieval": null,
+    "score": 80.0,
+    "checks": [
+      {
+        "label": "Page title",
+        "points": 10,
+        "earned": 10,
+        "detail": "41 characters",
+        "fix": null
+      },
+      {
+        "label": "Meta description",
+        "points": 15,
+        "earned": 15,
+        "detail": "142 characters",
+        "fix": null
+      },
+      {
+        "label": "Structured data",
+        "points": 20,
+        "earned": 0,
+        "detail": "No typed JSON-LD",
+        "fix": "Add relevant JSON-LD such as Organization and validate its claims."
+      },
+      {
+        "label": "Heading structure",
+        "points": 15,
+        "earned": 15.0,
+        "detail": "1 H1 · 6 H2",
+        "fix": null
+      },
+      {
+        "label": "Canonical link",
+        "points": 10,
+        "earned": 10,
+        "detail": "Present",
+        "fix": null
+      },
+      {
+        "label": "Image attributes",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "0 missing alt out of 20",
+        "fix": null
+      },
+      {
+        "label": "Readable text",
+        "points": 10,
+        "earned": 10,
+        "detail": "756 words",
+        "fix": null
+      },
+      {
+        "label": "Social metadata",
+        "points": 10,
+        "earned": 10.0,
+        "detail": "2 of 2 tags",
+        "fix": null
+      }
+    ],
+    "words": 756,
+    "images": 20,
+    "missing": 0,
+    "types": [],
+    "heads": {
+      "h1": 1,
+      "h2": 6,
+      "h3": 11
+    }
+  }
+]

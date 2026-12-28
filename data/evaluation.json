@@ -1,0 +1,106 @@
+{
+  "substring": {
+    "cases": 40,
+    "tp": 19,
+    "fp": 11,
+    "tn": 9,
+    "fn": 1,
+    "precision": 0.6333,
+    "recall": 0.95,
+    "f1": 0.76,
+    "mistakes": [
+      {
+        "target": "Stripe",
+        "suggestion": "Stripe Atlas",
+        "expected": "0"
+      },
+      {
+        "target": "Razorpay",
+        "suggestion": "Razor Pay",
+        "expected": "1"
+      },
+      {
+        "target": "Razorpay",
+        "suggestion": "RazorpayX",
+        "expected": "0"
+      },
+      {
+        "target": "Shopify",
+        "suggestion": "Shopify Plus",
+        "expected": "0"
+      },
+      {
+        "target": "Notion",
+        "suggestion": "Notion Calendar",
+        "expected": "0"
+      },
+      {
+        "target": "Cloudflare",
+        "suggestion": "Cloudflare Workers",
+        "expected": "0"
+      },
+      {
+        "target": "Figma",
+        "suggestion": "Figma Slides",
+        "expected": "0"
+      },
+      {
+        "target": "Slack",
+        "suggestion": "Slack Canvas",
+        "expected": "0"
+      },
+      {
+        "target": "GitHub",
+        "suggestion": "GitHub Copilot",
+        "expected": "0"
+      },
+      {
+        "target": "Vercel",
+        "suggestion": "Vercel AI SDK",
+        "expected": "0"
+      },
+      {
+        "target": "Linear",
+        "suggestion": "LinearB",
+        "expected": "0"
+      },
+      {
+        "target": "Linear",
+        "suggestion": "Linear Asks",
+        "expected": "0"
+      }
+    ]
+  },
+  "normalized": {
+    "cases": 40,
+    "tp": 16,
+    "fp": 0,
+    "tn": 20,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.8889,
+    "mistakes": [
+      {
+        "target": "Stripe",
+        "suggestion": "Stripe Incorporated",
+        "expected": "1"
+      },
+      {
+        "target": "Razorpay",
+        "suggestion": "Razor Pay",
+        "expected": "1"
+      },
+      {
+        "target": "Notion",
+        "suggestion": "Notion Labs",
+        "expected": "1"
+      },
+      {
+        "target": "Slack",
+        "suggestion": "Slack Technologies",
+        "expected": "1"
+      }
+    ]
+  }
+}

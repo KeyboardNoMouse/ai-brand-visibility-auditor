@@ -1,249 +1,97 @@
-# AI Brand Visibility & GEO Auditor
+# Signal · AI Brand Visibility Auditor
 
-Given a brand name and a URL, this tool audits how visible and machine-readable
-the page is for AI systems and returns a composite 0–100 score with concrete,
-traceable recommendations. It combines four signals:
+**Can a crawler read this page? Does Gemini recommend the brand? Does Exa return the actual URL?** Signal measures each question separately and keeps the evidence behind every result.
 
-1. **Crawler access** — can AI crawlers reach the page (robots.txt / llms.txt)?
-2. **Technical readiness** — is the page structured for machine parsing
-   (metadata, schema.org, headings, content signals)?
-3. **AI mention rate** — does the brand get mentioned when a fixed panel of
-   prompts is run against Gemini (branded + unbranded, each repeated)?
-4. **Retrieval visibility** — is the page retrieved for relevant queries via
-   the Exa.ai search API?
+[Quick start](#quick-start) · [Ten-site benchmark](docs/benchmark.md) · [Deploy](docs/deployment.md) · [API](docs/api.md) · [Mobile preview](docs/overview-390.png)
 
-## Architecture
+![Signal dashboard with a real Stripe snapshot, weighted page checks and a heading recommendation](docs/overview-1360.png)
 
-```
-Client dashboard (Next.js + Tailwind)
-        │
-        ▼
-API orchestrator (FastAPI)  ── runs the pipeline synchronously, inline
-        │
-        ├── Web scraper        (HTTPX + BeautifulSoup)
-        ├── Access checker     (robots.txt / llms.txt bot rules)
-        ├── Content analyzer   (schema & content signals)
-        ├── AI query simulator ── Gemini API   (branded + unbranded, repeated)
-        └── Retrieval checker  ── Exa.ai API   (search-grounded retrieval)
-        │
-        ▼
-Scoring & recommendation engine → SQLite (audits, scores, evidence, history)
+## What you can do
+
+- **Inspect a page.** Eight HTML checks show the points earned, the evidence and the next change to consider. The score measures technical readiness only.
+- **Check crawler policy.** See how eight agents are treated on the final path. Signal checks its own permissions before each page request. When blocked, it uses permitted discovery files and leaves the page unscored.
+- **Compare brands on the same prompts.** Six unbranded Gemini requests test discovery for the target and up to four peers. Two separate recognition probes show what the model says when asked directly.
+- **Distinguish ranking from citations.** Three Exa searches report domain and exact-page matches separately. A search hit alone cannot establish an AI citation.
+- **Audit the results.** Expand provider responses, compare the public sample, revisit private reports and export JSON. Failed calls reduce coverage. Zero valid answers give an unavailable rate.
+
+## Quick start
+
+Run the read-only demo with Docker Compose from the repository root.
+
+```sh
+docker compose up --build
 ```
 
-The pipeline runs entirely within the request. A single audit takes ~15–30
-seconds. There is no job queue, no background worker, no auth, and no
-multi-tenancy — it is a single-user local tool.
+Open [localhost:8000](http://localhost:8000). Select the company name to switch pages, or open **Benchmark**. The ten public snapshots run without keys, a database or paid calls.
 
-## Repository layout
+For frontend-only development with Node 22 use the following commands.
 
-```
-backend/
-  app/
-    config.py                  # env loading + fail-fast validation
-    database.py                # sqlite3 persistence layer
-    schema.sql                 # table definitions
-    main.py                    # FastAPI app + pipeline orchestration
-    modules/
-      scraper.py               # 1. page fetch + parse
-      access_checker.py        # 2. robots.txt / llms.txt bot rules
-      content_analyzer.py      # 3. technical + content scoring
-      ai_query_simulator.py    # 4. Gemini mention testing
-      retrieval_checker.py     # 5. Exa.ai retrieval (optional)
-      scoring_engine.py        # 6. composite score + recommendations
-  requirements.txt
-  .env.example
-frontend/
-  app/                         # Next.js App Router single-page UI
-  package.json
-  .env.example
-```
-
-## Prerequisites
-
-- Python 3.10+
-- Node.js 18+
-- A **Gemini API key** (required) - Get one at https://ai.google.dev/
-  - **Model used**: `gemini-flash-lite-latest` (optimized for free tier)
-  - Free tier limits: ~15-20 requests/minute, limited daily quota
-- An **Exa.ai API key** (optional — retrieval degrades gracefully without it)
-
-## Environment variables
-
-Backend (`backend/.env`):
-
-```
-GEMINI_API_KEY=your_gemini_key_here      # required
-EXA_API_KEY=your_exa_key_here            # optional
-```
-
-If `GEMINI_API_KEY` is missing the backend **fails fast at startup** with a
-clear message. If `EXA_API_KEY` is missing it only warns, and the retrieval
-signal is reported as "not available" and excluded from scoring.
-
-Frontend (`frontend/.env.local`, optional):
-
-```
-NEXT_PUBLIC_API_BASE=http://localhost:8000
-```
-
-## Run the backend
-
-```bash
-cd backend
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-
-pip install -r requirements.txt
-cp .env.example .env            # then fill in GEMINI_API_KEY
-uvicorn app.main:app --reload --port 8000
-```
-
-The SQLite database (`geo_auditor.db`) is created automatically on startup.
-
-## Run the frontend
-
-```bash
+```sh
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open [localhost:3000](http://localhost:3000). This command uses the snapshot demo. See the [deployment guide](docs/deployment.md) to connect a local backend, activate private audits or publish a static copy on GitHub Pages.
 
-## Example request
+## Live audits
 
-```bash
-curl -X POST http://localhost:8000/audits \
-  -H "Content-Type: application/json" \
-  -d '{"brand_name": "Stripe", "url": "https://stripe.com"}'
+1. Copy `.env.example` to `.env` in the repository root. Set a long random `AUDIT_TOKEN` for the private workspace.
+2. Optionally configure `GEMINI_API_KEY` for model runs and `EXA_API_KEY` for search. Without both keys, the page and crawler checks still work.
+3. Restart with `docker compose up --build -d`. Select **New audit** and enter your workspace token. Keep API keys on the server.
+4. Try **Stripe**, **https://stripe.com/in**, category **payment processing in India**, peers **Razorpay, PayPal**. Keep brand names out of the category. The market is an explicit input so all brands receive the same question.
+
+## Reproducible evaluation
+
+The repository includes two separate datasets.
+
+| Dataset | What was measured | Result |
+|---|---|---|
+| [10 public websites](data/snapshots.json) | Static HTML, robots.txt and llms.txt on 28 Dec 2026 | 80 page checks and 80 path-specific agent decisions |
+| [40 hand-labeled pairs](data/mentions.csv) | Match a brand to one candidate list entry | F1 of 0.889 with normalized whole names vs 0.760 with substring matching |
+
+The stricter matcher reduced false positives from 11 to 0 on this small challenge set while missing four positive aliases. These are string-matching results on constructed examples. The public snapshots contain no generated model scores. [Inspect the protocol, errors and limits](docs/benchmark.md).
+
+![Comparison of ten companies by technical readiness](docs/benchmark-1360.png)
+
+## Architecture
+
+```mermaid
+flowchart TD
+    UI[Next.js and TypeScript] -->|Public examples| Examples[Snapshot JSON]
+    UI -->|Token and audit request| API[FastAPI]
+    API -->|202 with job ID| UI
+    API --> Task[In-process background job]
+    Task --> Policy[Check robots rules and redirects]
+    Policy --> HTML[Parse allowed HTML and discovery files]
+    HTML --> Score[Readiness checks]
+    HTML --> Model[Optional Gemini panel]
+    HTML --> Search[Optional Exa queries]
+    Score --> DB[(SQLite)]
+    Model --> DB
+    Search --> DB
+    API -->|Read status and evidence| DB
 ```
 
-Returns the full audit result (composite score, sub-scores, bot-access table,
-per-prompt mention rates with raw responses, retrieval result, and
-recommendations) as one JSON object.
+The deployable service serves the static Next.js build and the API on one origin. A single worker owns the background jobs and rate limits. SQLite keeps the latest 100 runs visible in history and retains older results by ID. Interrupted jobs are marked failed on restart. This design targets a private workspace with a public portfolio demo.
 
-## API endpoints
+## Verification
 
-| Method | Path            | Description                                        |
-|--------|-----------------|----------------------------------------------------|
-| POST   | `/audits`       | Run the full pipeline synchronously, return result |
-| GET    | `/audits/{id}`  | Fetch a stored audit's full joined result          |
-| GET    | `/audits`       | List past audits (history)                         |
-| GET    | `/health`       | Liveness + whether Exa is enabled                  |
+With Python 3.12 and Node 22 installed, run from the repository root.
 
-## Scoring
-
-Composite weights (in `scoring_engine.py`):
-
-| Signal    | Weight |
-|-----------|--------|
-| access    | 15%    |
-| technical | 20%    |
-| mention   | 50%    |
-| retrieval | 15%    |
-
-AI visibility (`mention`) carries the most weight — it is the entire point of
-the tool. Technical readiness and crawler access are *enablers* of visibility,
-not proof of it, so a perfectly-built page for a brand no AI model knows still
-scores low.
-
-When Exa is unavailable, the retrieval weight is redistributed proportionally
-across the other three signals.
-
-### How AI visibility is measured (hallucination-aware)
-
-A naive "does the brand name appear in the response" check is misleading:
-branded prompts echo the name, and models happily hallucinate confident-sounding
-answers about brands they've never heard of. Instead, `ai_query_simulator.py`
-measures **genuine** visibility:
-
-1. **Category inference** — the brand's market category is inferred from page
-   content via the model, with the brand name explicitly stripped out so
-   unbranded prompts stay unbranded.
-2. **Knowledge grounding + hallucination detection** — the model is asked
-   factual questions about the brand several times. If the answers are mutually
-   *consistent*, the brand is genuinely `known`. If the model invents
-   contradictory stories each time (e.g. "it's malware" / "it's a YouTuber"),
-   that is `hallucinated`, not visibility. If it explicitly says it doesn't
-   know, it is `unknown`.
-3. **Organic discovery** — unbranded category prompts ask the model to list
-   leading names; a match means the model surfaced the brand *on its own*. This
-   is the strongest visibility signal and is weighted most heavily.
-
-The mention score is **knowledge-gated**: `hallucinated` and `unknown` brands
-are capped low, and the overall composite is also capped for them (a brand the
-model doesn't truly know cannot be "highly visible" regardless of page quality).
-
-### Multiple AI providers (Gemini / OpenAI / Claude)
-
-Provider selection is controlled by `AI_PROVIDER` (default `gemini`). The model
-layer is provider-agnostic: `ai_query_simulator.py` defines an `LLMProvider`
-protocol and a `PROVIDERS` registry. To add OpenAI or Claude, implement a class
-with an async `generate(client, prompt) -> str` method, register it in
-`PROVIDERS`, add its API key to the environment, and set `AI_PROVIDER`. Only
-Gemini is wired in by default.
-
-Access penalties are **category-aware**: blocking a search/retrieval bot
-(`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`) costs far more than blocking a
-training-only bot (`GPTBot`, `Google-Extended`, `CCBot`, `Bytespider`),
-because blocking training does not make a page invisible to AI answers.
-
-Every recommendation is tied to a specific stored check — no generic filler.
-
-## Notes / out of scope
-
-Per the build spec, the following are intentionally **not** included:
-authentication, multiple AI providers, a job queue / background workers,
-PostgreSQL, competitor tracking, scheduled audits, CSV export, or a design
-system beyond Tailwind utilities. The `GET /audits` history endpoint exists for
-future use but there is no history-browsing UI.
-
-## Troubleshooting
-
-### Free Tier Usage (IMPORTANT)
-
-This project is optimized for **Gemini API free tier** with:
-- Model: `gemini-flash-lite-latest` (lighter, free-tier friendly)
-- Sequential API calls with 2-second delays
-- Reduced concurrent requests to avoid rate limits
-
-**Best Practices:**
-- Wait 10-15 seconds between audits
-- Each audit takes ~30 seconds
-- Can run 20-30 audits per hour safely
-- Monitor backend logs for 429 errors
-
-### Rate Limiting (429 errors)
-
-If you see `429` errors in the logs:
-- **Free tier**: Has very low rate limits
-- **Solution**: Wait 5-10 minutes between audits, or upgrade your API plan at https://ai.google.dev/
-- The code automatically retries transient 429 errors with exponential backoff
-
-### Model Not Found (404 errors)
-
-If you see `404 model not found` errors:
-- Default model is `gemini-flash-lite-latest` (free tier optimized)
-- Check your `backend/.env` if you changed the model
-- Available models change over time; check https://ai.google.dev/ for current models
-
-### Audit Returns Low Scores
-
-If audits complete but show very low AI visibility scores:
-- Check the logs for API errors (look for `[ai]` prefixed messages)
-- Verify your `GEMINI_API_KEY` is valid
-- Ensure you have sufficient API quota remaining
-- Wait a few minutes if you hit rate limits
-
-### Quick Test
-
-Test if everything is working:
-```bash
-cd ai-brand-visibility-auditor
-./quick_test.sh "Starbucks" "https://www.starbucks.com"
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r backend/requirements-dev.txt
+sh scripts/verify.sh
 ```
 
-Expected: Score 80-90/100, Status: known, 100% API success rate
+The suite exercises auth, redirects, crawler exclusions, unavailable content, rate limits, provider errors, exact URL ranking, score arithmetic and persistence. The CI workflow also builds the container and runs Chromium against the read-only demo. [Browser test commands](docs/deployment.md#browser-checks).
+
+## Design limits
+
+- The parser observes the initial HTML. Client-rendered content and personalized or localized responses can differ.
+- The score is a documented heuristic. Its weights have not been calibrated against citation outcomes.
+- Names are compared as normalized list items. Ambiguous entities and aliases need review.
+- Model recognition is self-reported. No automatic hallucination verdict is inferred from wording differences.
+- This release uses a new API and database schema. Keep legacy databases and credentials outside the repository. There is no automatic migration.

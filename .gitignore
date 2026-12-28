@@ -1,35 +1,23 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-.venv/
-venv/
-*.db
-*.sqlite3
-
-# Env
 .env
 .env.*
-backend/.env
-frontend/.env
-frontend/.env.local
-
-# Node / Next
+!.env.example
+*.db*
+*.sqlite*
+private/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.log
 node_modules/
 .next/
 out/
-.npm/
-npm-debug.log*
-
-# Build output
-dist/
-build/
-
-# OS / editor
+*.tsbuildinfo
+next-env.d.ts
 .DS_Store
-Thumbs.db
+.idea/
 .vscode/
-
-# Logs
-*.log
+frontend/public/snapshots.json
